@@ -1,0 +1,26 @@
+<?php
+include 'db.php';
+
+$sql = "SELECT * FROM contenuti";
+$stmt = $conn->query($sql); 
+?>
+
+<!DOCTYPE html>
+<html">
+<head>
+    <title>Contenuti</title>
+</head>
+<body>
+
+<h2>Lista contenuti</h2>
+
+<?php foreach ($stmt as $c): ?>
+    <div style="border:1px solid #ccc; margin:10px; padding:10px;">
+        <h3><?= $c['titolo'] ?></h3>
+        <p><b>Genere:</b> <?= $c['genere'] ?></p>
+        <p><?= $c['descrizione'] ?></p>
+    </div>
+<?php endforeach; ?>
+
+</body>
+</html>
